@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INGEX NOVATECH</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="sidebar" aria-label="Menú principal">
+      <div class="marca-sidebar">
+        <div class="marca-icono">🌱</div>
+        <div class="marca-nombre">INGEX<br>NOVATECH</div>
+      </div>
+
+      <button type="button" class="nav-btn activo" data-sec="inicio">
+        <span class="ico">🏠</span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="plagas">
+        <span class="ico">🐛</span>
+        <span>Plagas</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="semilla">
+        <span class="ico">🥔</span>
+        <span>Semilla</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="territorio">
+        <span class="ico">🛰️</span>
+        <span>Clima</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="ejemplos">
+        <span class="ico">🌾</span>
+        <span>Ejemplos</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="cuaderno">
+        <span class="ico">📝</span>
+        <span>Cuaderno</span>
+      </button>
+    </aside>
+
+    <!-- ZONA PRINCIPAL -->
+    <div class="zona-principal">
+
+      <!-- BARRA SUPERIOR -->
+      <header class="topbar">
+        <div class="buscador-wrap">
+          <span class="buscador-ico">🔍</span>
+          <input type="search" id="inputBuscar" placeholder="Busca aquí: gusano blanco, polilla, punta morada, semilla, ejemplos...">
+        </div>
+        <div class="topbar-acciones">
+          <button type="button" id="btnLetraGrande" class="btn-pill">A+ Letra grande</button>
+          <button type="button" id="btnToggleAyuda" class="btn-pill btn-ayuda">❓ ¿Cómo se usa?</button>
+        </div>
+      </header>
+
+      <!-- BARRA DE AYUDA DESPLEGABLE -->
+      <section id="barraAyuda" class="barra-ayuda" aria-label="Ayuda rápida">
+        <div class="ayuda-top">
+          <h3>¿Para qué sirve cada botón? (Explicación rápida)</h3>
+          <button type="button" id="btnCerrarAyuda" class="btn-mini">Cerrar ✕</button>
+        </div>
+        <div class="grid-ayuda">
+          <div class="item-ayuda">
+            <strong>🏠 Inicio</strong>
+            <span>Resumen rápido del clima y accesos directos en botones grandes.</span>
+          </div>
+          <div class="item-ayuda">
+            <strong>🐛 Plagas</strong>
+            <span>Guía clara de plagas y enfermedades de la papa en Nariño (gusano blanco, polilla, punta morada, minador, gota, sarna y virosis).</span>
+          </div>
+          <div class="item-ayuda">
+            <strong>🥔 Semilla</strong>
+            <span>Consejos sencillos para escoger buena semilla, cuidar el suelo y proteger el cultivo en verano o heladas.</span>
+          </div>
+          <div class="item-ayuda">
+            <strong>🛰️ Clima</strong>
+            <span>Muestra en colores cómo cambia la humedad y el verdor de la zona entre época seca y época de lluvias.</span>
+          </div>
+          <div class="item-ayuda">
+            <strong>🌾 Ejemplos</strong>
+            <span>Dos casos reales de cultivos de papa en la zona con sus datos, mapas y fotos para aprender de la experiencia en campo.</span>
+          </div>
+          <div class="item-ayuda">
+            <strong>📝 Cuaderno</strong>
+            <span>Sirve para anotar en el celular lo que ves cada semana en tu cultivo y no olvidar fechas.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTADOS DEL BUSCADOR -->
+      <div id="panelBusqueda" class="panel-busqueda">
+        <strong style="font-size:0.86rem;">Resultados rápidos:</strong>
+        <div id="resultadosBusqueda" class="chips-busqueda"></div>
+      </div>
+
+      <!-- CUERPO: COLUMNA CENTRAL + PANEL DERECHO -->
+      <div class="cuerpo">
+
+        <main class="columna-central">
+
+          <!-- 1. INICIO -->
+          <section id="inicio" class="seccion activa">
+            <div class="banner-bienvenida">
+              <div>
+                <h1>¡Hola! Bienvenido a INGEX NOVATECH</h1>
+                <p>Una guía sencilla hecha para acompañar el cultivo de papa: cómo reconocer plagas, escoger semilla sana y entender los cambios del clima.</p>
+                <div class="banner-etiquetas">
+                  <span class="banner-chip">☀️ Fácil de usar</span>
+                  <span class="banner-chip">🌱 Lenguaje claro</span>
+                </div>
+              </div>
+              <img src="img/banner_campo.jpg" alt="Agricultor en cultivo de papa" class="banner-img">
+            </div>
+
+            <div class="grid-inicio">
+              <div class="card">
+                <h3>💧 Humedad en la zona (2026)</h3>
+                <p class="subtexto">Toca un botón para comparar verano frente a lluvias.</p>
+                <div class="gauge-wrap">
+                  <svg class="gauge-svg" viewBox="0 0 180 180" aria-label="Indicador de humedad">
+                    <defs>
+                      <linearGradient id="gradGauge" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f7b727" />
+                        <stop offset="50%" stop-color="#34a0f5" />
+                        <stop offset="100%" stop-color="#1f8a5b" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="90" cy="90" r="68" fill="none" stroke="#eceff7" stroke-width="14" />
+                    <circle id="arcoGauge" cx="90" cy="90" r="68" fill="none" stroke="url(#gradGauge)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 90 90)" />
+                    <text id="gaugePorcentaje" x="90" y="88" text-anchor="middle" font-size="32" font-weight="800" fill="#1e2433">68%</text>
+                    <text id="gaugeEstado" x="90" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#5a647a">Buena humedad</text>
+                  </svg>
+                  <div class="gauge-botones">
+                    <button type="button" class="btn-mini activo" data-epoca="lluvias">🌧️ Lluvias (Dic)</button>
+                    <button type="button" class="btn-mini" data-epoca="verano">☀️ Verano (Sep)</button>
+                  </div>
+                </div>
+                <p id="gaugeDetalle" class="subtexto" style="margin:10px 0 0; text-align:center;"></p>
+              </div>
+
+              <div class="pila-cards">
+                <div class="card">
+                  <h3>🌦️ Mes más seco del año</h3>
+                  <div class="stat-grande">Septiembre</div>
+                  <div class="stat-etiqueta">Baja humedad en el terreno: momento clave para vigilar polilla y cuidar el suelo.</div>
+                </div>
+                <div class="card">
+                  <h3>☁️ Nubes sobre la zona</h3>
+                  <div class="stat-grande">97%</div>
+                  <div class="stat-etiqueta">Casi siempre hay nubes al pasar el satélite; por eso caminar y revisar el cultivo sigue siendo lo más importante.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="aviso-suave">
+              <strong>¿Primera vez aquí?</strong> Pulsa el botón morado <strong>❓ ¿Cómo se usa?</strong> arriba a la derecha para ver qué hace cada sección en palabras sencillas.
+            </div>
+          </section>
+
+          <!-- 2. PLAGAS Y HOJAS -->
+          <section id="plagas" class="seccion">
+            <h2 class="titulo-sec">🐛 Plagas y enfermedades frecuentes en Nariño</h2>
+            <p class="subtexto">Elige qué estás viendo en el cultivo para leer señales claras y cuidados prácticos en campo.</p>
+
+            <div class="filtros-bar">
+              <button type="button" class="btn-mini activo" data-sintoma="todos">Ver todo</button>
+              <button type="button" class="btn-mini" data-sintoma="tuberculo">🥔 Daño en papa y suelo</button>
+              <button type="button" class="btn-mini" data-sintoma="amarillas">🟡 Hojas amarillas o moradas</button>
+              <button type="button" class="btn-mini" data-sintoma="hojas">🍃 Caminos en hojas</button>
+              <button type="button" class="btn-mini" data-sintoma="humedad">🌧️ Manchas por lluvia</button>
+            </div>
+
+            <div id="gridPlagas" class="grid-cards"></div>
+
+            <details class="fuentes-box">
+              <summary>📚 Fuentes técnicas confiables (ICA y AGROSAVIA)</summary>
+              <ul>
+                <li><strong>AGROSAVIA / CORPOICA:</strong> <a href="https://repository.agrosavia.co/bitstreams/281832e5-93a8-47f9-ae98-54739c702f02/download" target="_blank" rel="noopener noreferrer">Manejo fitosanitario del cultivo de la papa</a> (gusano blanco, polilla guatemalteca, gota, sarna polvosa y virosis).</li>
+                <li><strong>AGROSAVIA:</strong> <a href="https://repository.agrosavia.co/bitstreams/3fcae1ed-6662-42aa-b220-db8e9ee4de82/download" target="_blank" rel="noopener noreferrer">Guía sobre gusano blanco de la papa en Nariño</a> y <a href="https://repository.agrosavia.co/bitstreams/e0001aaa-c099-40f5-bb6e-a6f7dabc73a1/download" target="_blank" rel="noopener noreferrer">plagas del follaje (minador de la hoja)</a>.</li>
+                <li><strong>ICA (Instituto Colombiano Agropecuario):</strong> <a href="https://www.ica.gov.co/MICROSITIOS/puntamorada" target="_blank" rel="noopener noreferrer">Micrositio Punta Morada de la papa</a> y <a href="https://www.ica.gov.co/noticias/ica-visitas-cultivos-papa-narino" target="_blank" rel="noopener noreferrer">vigilancia fitosanitaria en cultivos de papa de Nariño</a>.</li>
+              </ul>
+            </details>
+          </section>
+
+          <!-- 3. SEMILLA Y SUELO -->
+          <section id="semilla" class="seccion">
+            <h2 class="titulo-sec">🥔 Semilla sana, suelo y cuidado del agua</h2>
+            <p class="subtexto">Buenas prácticas sencillas para mejorar la cosecha y proteger la tierra.</p>
+
+            <div class="card" style="margin-bottom:16px;">
+              <h3>✅ Lista rápida antes de sembrar (toca cada punto al revisarlo)</h3>
+              <div id="listaSemillaCheck"></div>
+              <p id="progresoSemilla" class="subtexto" style="margin:6px 0 0; font-weight:700; color:#1f8a5b;">Marca los pasos que ya aplicas en tu siembra.</p>
+            </div>
+
+            <div class="grid-cards">
+              <article class="card-guia verde">
+                <span class="tag">Suelo vivo</span>
+                <h3 style="margin:2px 0 6px;">Proteger la tierra de la lluvia</h3>
+                <p style="font-size:0.9rem; margin:0;">Cuando el suelo queda totalmente destapado entre surcos, la lluvia fuerte arrastra la tierra buena. Mantener buena estructura, rotación con pasto y buen aporque ayuda a que el agua entre despacio y dure más en verano.</p>
+              </article>
+              <article class="card-guia azul">
+                <span class="tag">Clima frío</span>
+                <h3 style="margin:2px 0 6px;">Cuidados ante heladas y verano</h3>
+                <p style="font-size:0.9rem; margin:0;">En cultivos que dependen solo de la lluvia, anotar cuándo caen heladas o semanas secas ayuda a escoger mejor las fechas de siembra y aprovechar el agua natural del terreno.</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 4. CLIMA Y SATELITE -->
+          <section id="territorio" class="seccion">
+            <h2 class="titulo-sec">🛰️ Clima y vista desde el satélite (2026)</h2>
+            <p class="subtexto">Mueve la barra debajo del mapa para comparar la época seca frente a la época de lluvias en la región.</p>
+
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="margin:0;">Verano vs. Lluvias</h3>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-mini activo" data-mapa-ind="ndvi">🌿 Verdor (NDVI)</button>
+                  <button type="button" class="btn-mini" data-mapa-ind="ndmi">💧 Humedad (NDMI)</button>
+                </div>
+              </div>
+
+              <div class="comparador-wrap" id="compWrap">
+                <img id="imgMapaDer" src="img/ndvi_lluvias.jpg" alt="Mapa en época de lluvias">
+                <div class="comparador-overlay" id="compOverlay">
+                  <img id="imgMapaIzq" src="img/ndvi_verano.jpg" alt="Mapa en época seca">
+                </div>
+                <span class="etq-mapa etq-izq">☀️ Verano (Jun–Sep)</span>
+                <span class="etq-mapa etq-der">🌧️ Lluvias (Oct–Dic)</span>
+              </div>
+
+              <input type="range" id="sliderMapa" class="slider-full" min="5" max="95" value="50" aria-label="Mover comparación entre verano y lluvias">
+
+              <div class="leyenda-row">
+                <span id="leyMin">Menos follaje verde</span>
+                <div id="leyGrad" class="leyenda-grad grad-ndvi"></div>
+                <span id="leyMax">Más follaje verde</span>
+              </div>
+              <p class="subtexto" style="margin:8px 0 0; text-align:center;">Las manchas negras son zonas donde las nubes no dejaron ver el terreno.</p>
+            </div>
+
+            <div class="card">
+              <h3>📈 Cómo cambió la humedad y el verdor mes a mes</h3>
+              <p class="subtexto">Datos reales de 2026: de 174 pasadas del satélite, 170 tuvieron muchas nubes y 95 dejaron ver partes del terreno. En septiembre bajó la humedad y en diciembre volvió a subir con las lluvias.</p>
+              <canvas id="canvasAnualGrande" class="grafica-resp" width="780" height="270"></canvas>
+            </div>
+          </section>
+
+          <!-- 5. EJEMPLOS REALES -->
+          <section id="ejemplos" class="seccion">
+            <h2 class="titulo-sec">🌾 Ejemplos reales de cultivos en la zona</h2>
+            <p class="subtexto">Dos casos reales compartidos por agricultores de papa para ver cómo se relacionan el suelo, el clima, la semilla y las plagas. Toca cualquier foto o mapa para verlo en grande.</p>
+
+            <div class="filtros-bar">
+              <button type="button" class="btn-mini activo" data-lote="lote1">🌱 Ejemplo 1 — Lote 1</button>
+              <button type="button" class="btn-mini" data-lote="lote2">🌱 Ejemplo 2 — Lote 2</button>
+            </div>
+
+            <div id="contenedorEjemplo"></div>
+          </section>
+
+          <!-- 6. CUADERNO DE CAMPO -->
+          <section id="cuaderno" class="seccion">
+            <h2 class="titulo-sec">📝 Mi cuaderno de campo</h2>
+            <p class="subtexto">Anota aquí lo que ves cada semana en tu cultivo. Se guarda directo en este celular o computador.</p>
+
+            <div class="card" style="margin-bottom:16px;">
+              <form id="formCuaderno">
+                <div class="grid-form">
+                  <div class="campo">
+                    <label for="fechaNota">Fecha</label>
+                    <input type="date" id="fechaNota" required>
+                  </div>
+                  <div class="campo">
+                    <label for="lugarNota">Parte del cultivo</label>
+                    <input type="text" id="lugarNota" placeholder="Ej: Parte alta, borde, surcos de abajo">
+                  </div>
+                  <div class="campo">
+                    <label for="estadoNota">¿Cómo se ve?</label>
+                    <select id="estadoNota">
+                      <option value="Todo bien">🟢 Todo bien</option>
+                      <option value="Hojas amarillas">🟡 Hojas amarillas</option>
+                      <option value="Plaga vista">🐛 Plaga vista</option>
+                      <option value="Tierra seca">☀️ Tierra seca</option>
+                      <option value="Mucha lluvia">🌧️ Mucha lluvia</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="campo" style="margin-bottom:10px;">
+                  <label for="textoNota">¿Qué observaste?</label>
+                  <textarea id="textoNota" placeholder="Escribe en palabras sencillas lo que viste hoy..." required></textarea>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="submit" class="btn-accion">Guardar apunte</button>
+                  <button type="button" id="btnBajarCSV" class="btn-accion btn-secundario">Descargar apuntes (CSV)</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Apuntes guardados</h3>
+              <div id="listaNotas"></div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- PANEL DERECHO (ACCESOS RAPIDOS + EJEMPLOS + MINI GRAFICA) -->
+        <aside class="columna-derecha">
+          <div>
+            <h3 class="panel-titulo">Accesos rápidos</h3>
+            <div class="grid-accesos">
+              <button type="button" class="tile-acceso tile-morado" data-ir="plagas">
+                <span class="t-ico">🐛</span>
+                <strong>Plagas</strong>
+                <span>Guía de Nariño</span>
+              </button>
+              <button type="button" class="tile-acceso tile-rosa" data-ir="semilla">
+                <span class="t-ico">🥔</span>
+                <strong>Semilla</strong>
+                <span>Cuidar la siembra</span>
+              </button>
+              <button type="button" class="tile-acceso tile-azul" data-ir="territorio">
+                <span class="t-ico">🛰️</span>
+                <strong>Clima</strong>
+                <span>Verano y lluvias</span>
+              </button>
+              <button type="button" class="tile-acceso tile-dorado" data-ir="cuaderno">
+                <span class="t-ico">📝</span>
+                <strong>Cuaderno</strong>
+                <span>Anotar visita</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-destacada">
+            <h3 class="panel-titulo" style="margin-bottom:4px;">🌾 Ejemplos reales</h3>
+            <p>Conoce dos cultivos de la zona con sus mapas, fotos y aprendizajes en campo.</p>
+            <button type="button" class="btn-accion" style="width:100%;" data-ir="ejemplos">Ver Lote 1 y Lote 2</button>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <h3 class="panel-titulo" style="margin-bottom:6px;">Tendencia 2026</h3>
+            <canvas id="canvasMini" class="grafica-resp" width="260" height="130"></canvas>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PARA VER FOTOS Y MAPAS EN GRANDE -->
+  <div id="modalImagen" class="modal-img" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+    <div class="modal-contenido">
+      <button type="button" id="btnCerrarModal" class="btn-cerrar-modal">Cerrar ✕</button>
+      <img id="modalImgEl" src="" alt="Imagen ampliada">
+      <p id="modalCaption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
